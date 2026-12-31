@@ -6,58 +6,7 @@ name: Publish Flatpak
 # after publishing. Run by hand it takes the tarballs from a published release
 # and can replace the live repo, which is what `flatpak update` reads.
 
-on:
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: "Published release to package, like v26.11.1"
-        required: true
-        type: string
-      publish:
-        description: "Replace the live Flatpak repo"
-        required: true
-        default: true
-        type: boolean
-  workflow_call:
-    inputs:
-      release_tag:
-        description: "Release tag to package"
-        required: true
-        type: string
-      release_id:
-        description: "Id of the draft to upload to"
-        required: false
-        type: string
-        default: ""
-      source_ref:
-        description: "Commit to build the packaging from (the draft has no tag yet)"
-        required: false
-        type: string
-        default: ""
-      from_run:
-        description: "Take the tarballs from this run's artifacts"
-        required: false
-        type: boolean
-        default: false
-      upload:
-        description: "Add the bundles to the draft release"
-        required: false
-        type: boolean
-        default: false
-      pages:
-        description: "Keep the repo as a Pages artifact for a later deploy"
-        required: false
-        type: boolean
-        default: false
-      publish:
-        description: "Replace the live Flatpak repo"
-        required: true
-        type: boolean
-    # The value comes from the build environment.
-    secrets:
-      FLATPAK_GPG_KEY:
-        required: false
-
+on: workflow_dispatch
 permissions: {}
 
 env:
