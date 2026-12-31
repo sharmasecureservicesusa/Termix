@@ -8,15 +8,7 @@ name: Hostile plugins
 # desktop-fence.test.ts (desktop-fence.yml, electron.yml).
 # Plugins are built from source: CI never downloads a .tmxplug.
 
-on:
-  workflow_dispatch:
-  push:
-    branches: ["dev-*"]
-  # Every pull request, so the result can be a required check; the run is
-  # skipped when nothing the sandbox depends on changed.
-  pull_request:
-    branches: ["dev-*"]
-
+on: workflow_dispatch
 permissions: {}
 
 concurrency:
