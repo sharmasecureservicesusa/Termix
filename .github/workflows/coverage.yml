@@ -4,11 +4,7 @@ name: Coverage
 # runs every route against a real server. Weekly and by hand; the number goes
 # in the job summary.
 
-on:
-  workflow_dispatch:
-  schedule:
-    - cron: "30 6 * * 1"
-
+on: workflow_dispatch
 permissions: {}
 
 jobs:
