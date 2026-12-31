@@ -4,10 +4,7 @@ name: Beta schedule
 # since the last beta. Release runs from that branch, so the beta always uses
 # the branch's own release steps, not the older ones on main.
 
-on:
-  schedule:
-    - cron: "0 15 * * 2,5"
-
+on: workflow_dispatch
 permissions: {}
 
 concurrency:
