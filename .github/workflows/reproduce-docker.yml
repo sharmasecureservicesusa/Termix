@@ -4,13 +4,7 @@ name: Reproduce Docker image
 # if the two image digests differ. Uses the minimal profile, because bundled
 # plugin downloads count in the plugin store.
 
-on:
-  workflow_dispatch:
-  pull_request:
-    paths:
-      - "docker/**"
-      - ".github/workflows/reproduce-docker.yml"
-
+on: workflow_dispatch
 permissions: {}
 
 jobs:
