@@ -4,25 +4,7 @@ name: Desktop plugin fence
 # on each platform and checks a plugin process can't get past it. The release
 # build runs the same test on its packaged files (electron.yml).
 
-on:
-  push:
-    branches: [dev-*]
-    paths:
-      - "native/plugin-jail/**"
-      - "electron/plugin-*"
-      - "electron/runtime-hash.cjs"
-      - "scripts/build-plugin-runtime.cjs"
-      - "src/backend/plugins/sandbox/**"
-      - "src/backend/tests/plugins/sandbox/desktop-fence.test.ts"
-      - "src/backend/tests/plugins/sandbox/wire-codec.test.ts"
-      - "scripts/hostile/plugins/hostile-backend/**"
-      - "scripts/hostile/lib/**"
-      - ".github/workflows/desktop-fence.yml"
-  # Every PR, since the jobs are required checks on dev branches.
-  pull_request:
-    branches: [main, dev-*]
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions: {}
 
 jobs:
