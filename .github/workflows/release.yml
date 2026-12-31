@@ -19,43 +19,7 @@ name: Release
 # publish checks them against scripts/release-assets.cjs and publishes once.
 # A published release never changes, so a late fix gets a new patch version.
 
-on:
-  workflow_dispatch:
-    inputs:
-      channel:
-        description: "Stable release or beta"
-        required: true
-        default: Stable
-        type: choice
-        options:
-          - Stable
-          - Beta
-      mode:
-        description: "Release mode"
-        required: true
-        default: Everything
-        type: choice
-        options:
-          - Everything
-          - Dry run
-          - Skip submit
-      patch:
-        description: "Stable only: security or serious fix, skip the beta wait (branch must be X.Y.Z+1 on top of the last stable)"
-        required: false
-        default: false
-        type: boolean
-      override:
-        description: "Stable only: release even though the release policy says no, and why (optional)"
-        required: false
-        default: ""
-        type: string
-      lab-override:
-        description: "Release without a green Lab release check, and why (optional)"
-        required: false
-        default: ""
-        type: string
-
-# Writes go through the Termix CI App, so the job token mostly only reads.
+on: workflow_dispatch
 permissions: {}
 
 concurrency:
