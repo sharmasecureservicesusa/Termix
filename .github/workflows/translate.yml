@@ -1,14 +1,6 @@
 name: Translate
 
-on:
-  workflow_dispatch:
-    inputs:
-      retranslate:
-        description: "Translate every string again, not only new or changed ones"
-        type: boolean
-        default: false
-
-# The push goes through the App token, the job token only reads.
+on: workflow_dispatch
 permissions: {}
 
 concurrency:
