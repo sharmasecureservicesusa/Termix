@@ -1,19 +1,7 @@
 name: Packaged desktop smoke
 run-name: Desktop smoke of ${{ inputs.electron_run_id }}
 
-on:
-  workflow_dispatch:
-    inputs:
-      electron_run_id:
-        description: Electron file build run ID
-        type: string
-        required: true
-  workflow_call:
-    inputs:
-      electron_run_id:
-        type: string
-        required: true
-
+on: workflow_dispatch
 permissions: {}
 
 jobs:
