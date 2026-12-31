@@ -1,58 +1,6 @@
 name: Build and Push Docker Image
 
-on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: "Version to build (e.g., 26.10.0)"
-        required: true
-      build_type:
-        description: "Build type"
-        required: true
-        default: "Development"
-        type: choice
-        options:
-          - Development
-          - Beta
-          - Production
-      source_ref:
-        description: "Git ref/SHA to build (defaults to the workflow ref)"
-        required: false
-        default: ""
-  workflow_call:
-    inputs:
-      version:
-        description: "Version to build (e.g., 26.10.0)"
-        required: true
-        type: string
-      build_type:
-        description: "Build type (Development, Beta or Production)"
-        required: true
-        type: string
-      dry_run:
-        description: "Build the image but do not push to any registry"
-        required: false
-        type: boolean
-        default: false
-      source_ref:
-        description: "Git ref/SHA to build"
-        required: false
-        type: string
-        default: ""
-      floating:
-        description: "Also move latest or beta. Release leaves it off and moves them after publishing"
-        required: false
-        type: boolean
-        default: true
-    # The values come from the build environment.
-    secrets:
-      GHCR_LUKEGUS_TOKEN:
-        required: false
-      DOCKERHUB_BUGATTIGUY527_TOKEN:
-        required: false
-      DOCKERHUB_TERMIXSSH_TOKEN:
-        required: false
-
+on: workflow_dispatch
 permissions: {}
 
 jobs:
